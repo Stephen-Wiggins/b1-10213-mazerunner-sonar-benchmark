@@ -1,0 +1,49 @@
+name: CI Verify B1-10213 MazeRunner Sonar (#01286)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-10213-sonar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify input SHA256SUMS
+        working-directory: 02_inputs
+        run: shasum -a 256 -c SHA256SUMS
+      - name: Install dependencies cleanly
+        working-directory: 03_solution
+        run: npm ci
+      - name: TypeScript typecheck & production build
+        working-directory: 03_solution
+        run: |
+          npm run typecheck
+          npm run build
+      - name: Install Playwright Chromium
+        working-directory: 03_solution
+        run: npx playwright install --with-deps chromium
+      - name: Run strict automated rubric suite (preview & offline)
+        run: |
+          node 04_rubric/verify_rubric.mjs --strict --report 04_rubric/rubric_report.json
+          node 04_rubric/verify_rubric.mjs --strict --offline
+      - name: Run provenance, license & uniqueness check
+        run: node 04_rubric/provenance_dedup_check.mjs --strict --report 04_rubric/provenance_report.json
+      - name: Run maze stress generator suite
+        run: node 04_rubric/stress.mjs
+      - name: Upload verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: b1-10213-mazerunner-sonar-artifacts
+          path: |
+            04_rubric/screenshots/*.png
+            04_rubric/rubric_report.json
+            04_rubric/offline_report.json
+            04_rubric/provenance_report.json
+            04_rubric/stress_report.json
+            sonar-01286.html

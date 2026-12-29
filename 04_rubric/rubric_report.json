@@ -1,0 +1,163 @@
+{
+  "project": "MazeRunner Vision #10213",
+  "mode": "preview",
+  "strict": true,
+  "passed": true,
+  "tests": [
+    {
+      "code": "V1",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "height": 900,
+        "clean": true,
+        "colors": 6552,
+        "bg": 1280,
+        "board": [
+          0,
+          0,
+          1440,
+          900
+        ],
+        "panel": [
+          1189,
+          706,
+          208,
+          170
+        ],
+        "noScroll": true,
+        "ratio": 0
+      }
+    },
+    {
+      "code": "V1",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "height": 720,
+        "clean": true,
+        "colors": 5219,
+        "bg": 1280,
+        "board": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "panel": [
+          1038,
+          551,
+          203,
+          145
+        ],
+        "noScroll": true,
+        "ratio": 0
+      }
+    },
+    {
+      "code": "V1",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "height": 844,
+        "clean": true,
+        "colors": 2006,
+        "bg": 1280,
+        "board": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "panel": [
+          199,
+          699,
+          180,
+          133
+        ],
+        "noScroll": true,
+        "ratio": 0
+      }
+    },
+    {
+      "code": "F1",
+      "passed": true,
+      "details": "Wall, keyboard, D-pad, adjacent tile, 3-tile walk, wide view, step, sound and restart"
+    },
+    {
+      "code": "F2",
+      "passed": true,
+      "details": "Fog memory and oracle independence"
+    },
+    {
+      "code": "F3",
+      "passed": true,
+      "details": "Closed gate refused, wait consumed one turn"
+    },
+    {
+      "code": "Q1",
+      "passed": true,
+      "details": {
+        "independent": 48,
+        "actual": 48,
+        "detour": 52,
+        "waits": 4
+      }
+    },
+    {
+      "code": "Q2",
+      "passed": true,
+      "details": "Random, 6 boundary/algorithm combinations, deterministic restart"
+    },
+    {
+      "code": "F4",
+      "passed": true,
+      "details": "No external requests, console or page errors"
+    }
+  ],
+  "errors": [],
+  "samples": [
+    {
+      "algorithm": "Prim",
+      "seed": 0,
+      "width": 17,
+      "height": 15,
+      "optimal": 27
+    },
+    {
+      "algorithm": "Prim",
+      "seed": 4294967295,
+      "width": 35,
+      "height": 23,
+      "optimal": 57
+    },
+    {
+      "algorithm": "Prim",
+      "seed": 1,
+      "width": 15,
+      "height": 13,
+      "optimal": 30
+    },
+    {
+      "algorithm": "DFS",
+      "seed": 0,
+      "width": 17,
+      "height": 15,
+      "optimal": 53
+    },
+    {
+      "algorithm": "DFS",
+      "seed": 4294967295,
+      "width": 35,
+      "height": 23,
+      "optimal": 226
+    },
+    {
+      "algorithm": "DFS",
+      "seed": 1,
+      "width": 15,
+      "height": 13,
+      "optimal": 27
+    }
+  ]
+}

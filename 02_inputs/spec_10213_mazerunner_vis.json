@@ -1,0 +1,44 @@
+{
+  "project": "MazeRunner Vision #10213",
+  "scene": "迷宫寻路",
+  "mission": "timed-locks",
+  "seed": 202913,
+  "width": 27,
+  "height": 19,
+  "algorithm": "Prim",
+  "radius": 6,
+  "limits": {
+    "width": [
+      15,
+      35
+    ],
+    "height": [
+      13,
+      23
+    ],
+    "radius": [
+      2,
+      9
+    ]
+  },
+  "cases": [
+    {
+      "seed": 0,
+      "width": 16,
+      "height": 14
+    },
+    {
+      "seed": 4294967295,
+      "width": 99,
+      "height": 99
+    },
+    {
+      "seed": 1,
+      "width": 0,
+      "height": 0
+    }
+  ],
+  "period": 4,
+  "locks": 4,
+  "openFor": 2
+}

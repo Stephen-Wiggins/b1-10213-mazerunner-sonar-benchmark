@@ -1,0 +1,17 @@
+{
+  "project": "MazeRunner Vision #10213",
+  "results": [
+    {
+      "algorithm": "DFS",
+      "cases": 128,
+      "min": 35,
+      "max": 221
+    },
+    {
+      "algorithm": "Prim",
+      "cases": 128,
+      "min": 26,
+      "max": 63
+    }
+  ]
+}

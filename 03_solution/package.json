@@ -1,0 +1,17 @@
+{
+  "name": "sonar-01286",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && node pack.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "6.4.3",
+    "playwright": "1.56.1"
+  }
+}
